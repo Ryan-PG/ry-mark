@@ -11,6 +11,14 @@
 [![Cloudflare Pages](https://img.shields.io/badge/deploy-Cloudflare%20Pages-F38020?logo=cloudflare&logoColor=white)](./docs/DEPLOYMENT.md)
 [![Docker](https://img.shields.io/badge/self--host-Docker-2496ED?logo=docker&logoColor=white)](./docs/SELF-HOSTING.md)
 
+<div align="center">
+
+https://github.com/user-attachments/assets/3b6f2878-2ca6-4b2f-9037-0b5497abcf2e
+
+*▶ Watch the 60-second promo — the agent interviews, mirrors, tests, and reports, end to end.*
+
+</div>
+
 A polished, password-protected **Markdown & HTML documentation viewer**. It reads documents from a `content/` directory, generates navigation and search automatically, and deploys either to **Cloudflare Pages** or **self-hosted via Node.js / Docker** — with identical behavior.
 
 Read-only by design: no editor, no database, no upload system.
