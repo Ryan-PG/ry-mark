@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/brand/logo-wordmark.svg" alt="Ry-Mark" width="360" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-wordmark-dark.svg" />
+    <img src="docs/brand/logo-wordmark.svg" alt="Ry-Mark" width="360" />
+  </picture>
 </p>
 
 # Ry-Mark

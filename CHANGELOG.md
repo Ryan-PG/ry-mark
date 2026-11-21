@@ -10,6 +10,9 @@ All notable changes to Ry-Mark.
 ### Changed
 - In-app `BrandMark` (sidebar, header, loading state, login screen) redrawn to match the new logo, still inline SVG with design tokens (CSP-safe).
 
+### Fixed
+- README header logo is now readable in dark-theme browsers: it switches via `prefers-color-scheme` between the light wordmark (dark "Ry") and the dark wordmark (white "Ry", light-indigo "-Mark") instead of always rendering the near-black "Ry" on GitHub's dark background.
+
 ## 1.0.0 — Initial release
 
 ### Added
