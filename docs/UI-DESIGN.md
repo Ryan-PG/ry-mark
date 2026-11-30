@@ -18,6 +18,7 @@ Ry-Mark's interface goals: calm, typographically excellent, intentionally design
 
 - **Sidebar** (`src/features/navigation/Sidebar.tsx`): brand mark, search trigger (kbd hint), generated hierarchical tree with collapsible folders, type icons (folder / markdown / globe for HTML), clear selected state, scrollable, footer with theme toggle + logout. On < lg screens it becomes an overlay drawer with a dimmed backdrop.
 - **Header**: compact (3.5rem) — mobile sidebar trigger, breadcrumb trail, search icon, theme toggle, logout. Never overcrowded.
+- **Repository links**: header links to the deployment's project repository (detected from Git at build time or overridden with `VITE_PROJECT_REPO_URL`), with an icon on mobile and text on wider screens. Sidebar footer always links "Powered by Ry-Mark" to the original Ry-Mark repository. Both open in a new tab.
 - **Content pane**: readable measure (~72ch for prose), generous vertical rhythm, document loading skeleton, error state with retry, prev/next document footer.
 - **TOC** (`TableOfContents.tsx`): right rail on xl screens, scroll-spy highlighting via IntersectionObserver, hidden when fewer than 3 `##`/`###` headings or below xl.
 

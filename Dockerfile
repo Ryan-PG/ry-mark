@@ -11,6 +11,8 @@ COPY package.json package-lock.json* ./
 RUN npm ci || npm install
 
 COPY . .
+ARG VITE_PROJECT_REPO_URL
+ENV VITE_PROJECT_REPO_URL=${VITE_PROJECT_REPO_URL}
 # Full production build: content manifest + frontend + Cloudflare worker.
 RUN npm run build
 # Compile the self-hosted Node server (TypeScript -> dist-server/).

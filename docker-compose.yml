@@ -1,6 +1,9 @@
 services:
   rymark:
-    build: .
+    build:
+      context: .
+      args:
+        VITE_PROJECT_REPO_URL: ${VITE_PROJECT_REPO_URL:-}
     image: rymark:latest
     container_name: rymark
     restart: unless-stopped

@@ -66,6 +66,16 @@ WantedBy=multi-user.target
 
 ## Configuration
 
+### Repository links (build time)
+
+The header links to the Git `origin` repository when building in a Git checkout. Set `VITE_PROJECT_REPO_URL=https://github.com/your-org/your-project` in `.env` to override it. This is a public URL embedded in the frontend, never a secret. An empty or invalid URL hides the header link.
+
+Docker builds pass this setting through Compose as a build argument; set it in `.env` before `docker compose up -d --build`. With plain Docker, use `docker build --build-arg VITE_PROJECT_REPO_URL=https://github.com/your-org/your-project -t rymark .`. Docker defaults to hiding the header link when the argument is omitted. Bare Node builds use the setting from `.env` or detect the Git remote. Rebuild the frontend after changing the URL; setting it only on the running server has no effect.
+
+The sidebar always links **Powered by Ry-Mark** to `https://github.com/Ryan-PG/ry-mark`.
+
+### Runtime settings
+
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `AUTH_ENABLED` | `true` | `false` disables authentication |

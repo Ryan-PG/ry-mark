@@ -2,13 +2,14 @@
  * Application sidebar: brand, search trigger, generated navigation tree and
  * account actions. On mobile it becomes an overlay drawer.
  */
-import { Menu, Moon, Search, Sun, LogOut } from "lucide-react";
+import { Menu, Moon, Search, Sun, LogOut, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { useContent } from "../content/content-context";
 import { useAuth } from "../auth/auth-context";
 import { NavTree } from "./NavTree";
 import { useTheme } from "../../hooks/use-theme";
 import { cn } from "../../lib/utils";
+import { RY_MARK_REPOSITORY_URL } from "../../lib/repositories";
 
 export interface AppSidebarProps {
   activePath: string | null;
@@ -80,6 +81,16 @@ export function Sidebar({
         </nav>
 
         {/* Footer actions */}
+        <a
+          href={RY_MARK_REPOSITORY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex shrink-0 items-center justify-center gap-1.5 border-t px-3 py-3 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          aria-label="Powered by Ry-Mark (opens repository in a new tab)"
+        >
+          Powered by Ry-Mark
+          <ExternalLink className="size-3" aria-hidden="true" />
+        </a>
         <div className="flex shrink-0 items-center justify-between border-t px-3 py-2.5">
           <ThemeToggle theme={theme} onToggle={toggle} />
           <LogoutButton onLogout={logout} />

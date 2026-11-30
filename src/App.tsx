@@ -17,6 +17,8 @@ import { useContent } from "./features/content/content-context";
 import { useTheme } from "./hooks/use-theme";
 import { ThemeToggle } from "./features/navigation/Sidebar";
 import { breadcrumbsFor } from "./features/content/navigation";
+import { Github } from "lucide-react";
+import { PROJECT_REPOSITORY_URL } from "./lib/repositories";
 
 function Shell() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -69,7 +71,20 @@ function Shell() {
             <BrandMark className="size-5" />
           </div>
           <BreadcrumbBar activePath={activePath} activeTitle={activeDocument?.title ?? null} />
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex shrink-0 items-center gap-1">
+            {PROJECT_REPOSITORY_URL && (
+              <a
+                href={PROJECT_REPOSITORY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Project repository (opens in a new tab)"
+                title="Project repository"
+                className="flex items-center gap-2 rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <Github className="size-4" aria-hidden="true" />
+                <span className="hidden text-xs md:inline">Repository</span>
+              </a>
+            )}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}

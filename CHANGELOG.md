@@ -5,6 +5,7 @@ All notable changes to Ry-Mark.
 ## Unreleased
 
 ### Added
+- Project repository link in the header, detected from Git origin at build time with an optional `VITE_PROJECT_REPO_URL` override (including Docker build support), plus a permanent "Powered by Ry-Mark" repository link in the sidebar footer.
 - Brand assets: new logo mark (an "R" whose leg ends in a down-right arrow — "read on") in `docs/brand/` (`logo-mark.svg`, `logo-wordmark.svg`, `logo-wordmark-dark.svg`), used as the new `public/favicon.svg` and in the README header.
 
 ### Changed

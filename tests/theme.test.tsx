@@ -5,7 +5,7 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useTheme } from "../src/hooks/use-theme";
 
-const startup = readFileSync(new URL("../public/theme.js", import.meta.url), "utf8");
+const startup = readFileSync("public/theme.js", "utf8");
 
 function restoreTheme(systemDark = false) {
   runInNewContext(startup, {
@@ -23,7 +23,7 @@ afterEach(() => {
 
 describe("theme restoration", () => {
   it("loads a blocking same-origin startup script allowed by production CSP", () => {
-    const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+    const html = readFileSync("index.html", "utf8");
     expect(html).toContain('<script src="/theme.js"></script>');
     expect(html.indexOf('/theme.js')).toBeLessThan(html.indexOf('<body>'));
   });

@@ -36,6 +36,12 @@ Consequently:
 - Do not remove `scripts/build-worker.mjs` from the build.
 - Direct URLs to `/content/*` are gated by the worker; unauthenticated requests get `401` (API/asset) or `302` (browser navigation → shell).
 
+## Repository links
+
+The header's **Repository** link is resolved at build time from the Git `origin` remote. HTTPS and common Git SSH remotes are supported. To override detection, set the public build variable `VITE_PROJECT_REPO_URL` to your project's HTTPS repository URL in Pages build settings, then redeploy. An explicitly empty or invalid URL hides the header link; builds without Git metadata also hide it unless configured. Credential-bearing URLs are rejected.
+
+The sidebar's **Powered by Ry-Mark** link always points to `https://github.com/Ryan-PG/ry-mark`, including in forks. These links require no tokens and do not affect authentication or content access.
+
 ## Preview deployments
 
 Previews get the same worker and fail closed the same way. Secrets configured for the **production environment** are not automatically available to previews unless you assign them to all environments (dashboard: Variables and Secrets → select environments). If a preview shows the setup screen, that is the fail-closed behavior doing its job — set the secrets for the preview environment too, or accept locked previews.
