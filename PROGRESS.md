@@ -6,6 +6,10 @@ Status of the Ry-Mark implementation. Updated whenever a meaningful task complet
 
 ## Post-1.0.0 updates
 
+### Theme persistence
+- Moved pre-paint theme restoration to `public/theme.js`, allowed by both adapters' existing `script-src 'self'` policy. Saved light/dark preferences can now be restored on refresh without weakening CSP.
+- Verification: dependency-free Node checks passed for saved dark/light preferences, system defaults, unavailable storage, and the external script reference; `git diff --check` passed. Added Vitest regression coverage including toggle → refresh restoration. Full test suite, typecheck, and production build remain unverified: dependencies were absent, network installation did not complete, and offline installation failed with `ENOTCACHED`.
+
 ### Branding
 - [x] New logo designed and shipped: mark = rounded indigo tile with an "R" whose leg ends in a down-right arrow ("read on" — nod to Markdown). Assets in `docs/brand/` (`logo-mark.svg`, `logo-wordmark.svg`, `logo-wordmark-dark.svg`); `public/favicon.svg` replaced; README header uses a `prefers-color-scheme` `<picture>` (light wordmark in light theme, dark wordmark with white "Ry" in dark theme); in-app `BrandMark` redrawn as inline token-driven SVG (CSP-safe). Rendered output visually verified at 16/24/32/48/128 px on light and dark backgrounds in a real browser.
 

@@ -33,7 +33,7 @@ Tokens are CSS variables in `src/index.css`, mapped into Tailwind v4 utilities v
 
 Typography: system UI sans stack (no webfont → CSP-clean, fast, native feel) with a tuned scale (body 15–15.5px, h1 3xl/700, h2 with hairline rule); mono stack for code with 0.85rem code blocks.
 
-**Dark mode**: class-based (`html.dark`), resolved pre-paint in `index.html` (no flash), persisted in `localStorage`, toggled in the sidebar/header. Dark palette is a true companion (zinc-navy surfaces, softened accent), not an inversion.
+**Dark mode**: class-based (`html.dark`), resolved before paint by the blocking `/theme.js` script in `index.html` (compatible with the shell's `script-src 'self'` policy), persisted in `localStorage`, toggled in the sidebar/header. Dark palette is a true companion (zinc-navy surfaces, softened accent), not an inversion.
 
 ## Markdown prose styles (`.md-content`)
 
